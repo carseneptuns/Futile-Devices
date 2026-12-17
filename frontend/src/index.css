@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+@theme {
+  --color-ivory: #f5f0e6;
+  --color-parchment: #ede3d2;
+  --color-apricot: #d9a28e;
+  --color-olive: #74785a;
+  --color-wheat: #d8c58e;
+  --color-umber: #332c25;
+  --color-ink: #1e1c19;
+
+  --font-display: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
+  --font-sans: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
+  /* Typewriter face, used only for things a person would have typed. */
+  --font-type: 'Courier Prime', 'Courier New', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory font-sans text-umber antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto max-w-6xl px-5 pt-28 pb-24 sm:px-8 sm:pt-36;
+  }
+
+  .page-title {
+    @apply font-display text-4xl font-bold tracking-tight text-ink sm:text-6xl;
+  }
+
+  .lede {
+    @apply mt-4 max-w-xl text-lg leading-relaxed;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border border-umber px-6 py-3 text-sm font-medium transition-colors hover:bg-umber hover:text-ivory disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-solid {
+    @apply bg-umber text-ivory hover:bg-ink;
+  }
+
+  .field {
+    @apply mt-1 w-full border border-umber/40 bg-ivory px-3 py-2.5 text-base text-ink focus:border-umber;
+  }
+
+  .field-label {
+    @apply text-sm font-medium;
+  }
+
+  .choice {
+    @apply border border-umber/30 px-4 py-2 text-sm aria-pressed:border-umber aria-pressed:bg-umber aria-pressed:text-ivory;
+  }
+
+  /* A photographic print: white border, slightly lifted from the page. */
+  .print {
+    background: #fbf8f1;
+    padding: 0.6rem 0.6rem 2.6rem;
+    box-shadow: 0 18px 40px -18px rgb(30 28 25 / 0.55);
+  }
+}

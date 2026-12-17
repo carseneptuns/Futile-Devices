@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# User uploads
+backend/app/uploads/*
+!backend/app/uploads/.gitkeep
+
+.DS_Store
+Thumbs.db
+
+# Your own licensed media
+frontend/public/audio/mystery-of-love.mp3
